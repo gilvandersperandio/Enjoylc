@@ -1,19 +1,596 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENJOY L.C. - Inglês Personalizado</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .bg-indigo-800 {
+            background-color: #3730a3;
+        }
+        
+        .text-indigo-800 {
+            color: #3730a3;
+        }
+        
+        .border-indigo-800 {
+            border-color: #3730a3;
+        }
+        
+        .bg-red-600 {
+            background-color: #dc2626;
+        }
+        
+        .text-red-600 {
+            color: #dc2626;
+        }
+        
+        .border-red-600 {
+            border-color: #dc2626;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(55, 48, 163, 0.9) 0%, rgba(220, 38, 38, 0.8) 100%);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .wave-shape {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        
+        .wave-shape svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 150px;
+        }
+        
+        .wave-shape .shape-fill {
+            fill: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header/Navigation -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 rounded-full bg-indigo-800 flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-xl">E</span>
+                    </div>
+                    <a href="#" class="text-2xl font-bold text-indigo-800">ENJOY <span class="text-red-600">L.C.</span></a>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-indigo-800 font-medium hover:text-red-600 transition">Início</a>
+                    <a href="#about" class="text-indigo-800 font-medium hover:text-red-600 transition">Sobre</a>
+                    <a href="#method" class="text-indigo-800 font-medium hover:text-red-600 transition">Método</a>
+                    <a href="#contact" class="text-indigo-800 font-medium hover:text-red-600 transition">Contato</a>
+                </nav>
+                
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-indigo-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#home" class="block py-2 text-indigo-800 font-medium">Início</a>
+                <a href="#about" class="block py-2 text-indigo-800 font-medium">Sobre</a>
+                <a href="#method" class="block py-2 text-indigo-800 font-medium">Método</a>
+                <a href="#contact" class="block py-2 text-indigo-800 font-medium">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-32 hero-gradient relative overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+                    Inglês feito <span class="text-red-300">sob medida</span> para você
+                </h1>
+                <p class="text-lg md:text-xl text-white mb-8">
+                    Na ENJOY L.C., seu aprendizado é personalizado de acordo com suas necessidades, objetivos e ritmo.
+                </p>
+            </div>
+            
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Aula de inglês personalizada" class="rounded-2xl shadow-2xl w-full max-w-md floating">
+                </div>
+            </div>
+        </div>
+        
+        <div class="wave-shape">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" class="shape-fill"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-indigo-800 mb-4">Sobre a <span class="text-red-600">ENJOY L.C.</span></h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Somos uma escola de inglês que acredita no poder da educação personalizada. Nosso objetivo é proporcionar uma experiência de aprendizado única, focada nas necessidades individuais de cada aluno.
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Equipe ENJOY L.C." class="rounded-2xl shadow-lg w-full">
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-indigo-800 mb-4">Nossa Missão</h3>
+                        <p class="text-gray-600 mb-6">
+                            Transformar o aprendizado de inglês em uma experiência prazerosa e eficaz, adaptando nosso método às necessidades específicas de cada aluno.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-indigo-800 mb-4">Nossa Visão</h3>
+                        <p class="text-gray-600 mb-6">
+                            Ser reconhecidos como referência em ensino personalizado de inglês, formando alunos confiantes e capacitados para se comunicarem globalmente.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-indigo-800 mb-4">Nossos Valores</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-indigo-50 p-4 rounded-lg">
+                                <div class="flex items-center mb-2">
+                                    <div class="bg-indigo-800 text-white p-2 rounded-full mr-3">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </div>
+                                    <h4 class="font-bold text-indigo-800">Foco no Aluno</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">Seu progresso é nossa prioridade máxima.</p>
+                            </div>
+                            
+                            <div class="bg-indigo-50 p-4 rounded-lg">
+                                <div class="flex items-center mb-2">
+                                    <div class="bg-indigo-800 text-white p-2 rounded-full mr-3">
+                                        <i class="fas fa-medal"></i>
+                                    </div>
+                                    <h4 class="font-bold text-indigo-800">Excelência</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">Compromisso com a mais alta qualidade no ensino.</p>
+                            </div>
+                            
+                            <div class="bg-indigo-50 p-4 rounded-lg">
+                                <div class="flex items-center mb-2">
+                                    <div class="bg-indigo-800 text-white p-2 rounded-full mr-3">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <h4 class="font-bold text-indigo-800">Paixão</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">Ensinamos com amor e dedicação.</p>
+                            </div>
+                            
+                            <div class="bg-indigo-50 p-4 rounded-lg">
+                                <div class="flex items-center mb-2">
+                                    <div class="bg-indigo-800 text-white p-2 rounded-full mr-3">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <h4 class="font-bold text-indigo-800">Inovação</h4>
+                                </div>
+                                <p class="text-gray-600 text-sm">Métodos atualizados para melhor aprendizado.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Method Section -->
+    <section id="method" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-indigo-800 mb-4">Nosso <span class="text-red-600">Método</span></h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Desenvolvemos uma abordagem única que combina técnicas comprovadas com personalização total para atender às suas necessidades específicas.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-search text-indigo-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4 text-center">Avaliação Inicial</h3>
+                    <p class="text-gray-600 text-center">
+                        Identificamos seu nível atual, objetivos e estilo de aprendizado para criar um plano totalmente personalizado.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-puzzle-piece text-indigo-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4 text-center">Plano Personalizado</h3>
+                    <p class="text-gray-600 text-center">
+                        Desenvolvemos um programa exclusivo para você, com foco nas áreas que mais precisa desenvolver.
+                    </p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-chalkboard-teacher text-indigo-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-indigo-800 mb-4 text-center">Acompanhamento Constante</h3>
+                    <p class="text-gray-600 text-center">
+                        Monitoramos seu progresso e ajustamos o método conforme necessário para garantir resultados.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-indigo-800 rounded-2xl p-8 md:p-12 text-white">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 mb-8 md:mb-0 md:pr-8">
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4">Por que escolher nosso método?</h3>
+                        <p class="mb-6">
+                            Na ENJOY L.C., você não é apenas mais um aluno. Nosso método personalizado garante que cada aula seja planejada especialmente para você, maximizando seu tempo e investimento.
+                        </p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-400 mr-3 mt-1"></i>
+                                <span>Foco nas suas necessidades específicas</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-400 mr-3 mt-1"></i>
+                                <span>Material didático adaptado ao seu perfil</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-red-400 mr-3 mt-1"></i>
+                                <span>Professores especializados em ensino personalizado</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-indigo-800 mb-4">O que nossos <span class="text-red-600">alunos</span> dizem</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Veja depoimentos de quem já experimentou nosso método personalizado.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "Depois de tentar várias escolas, finalmente encontrei na ENJOY L.C. um método que se adapta ao meu ritmo. Em 6 meses já consigo me comunicar no trabalho com muito mais confiança."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Ana Carolina" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-indigo-800">Ana Carolina</h4>
+                            <p class="text-sm text-gray-500">Executiva de Vendas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "O professor adaptou totalmente as aulas para focar no vocabulário da minha área (TI). Em 3 meses já consigo ler documentação técnica e participar de reuniões em inglês."
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ricardo" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-indigo-800">Ricardo</h4>
+                            <p class="text-sm text-gray-500">Desenvolvedor de Software</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic mb-6">
+                        "Precisava do IELTS para estudar no exterior e a ENJOY L.C. montou um plano intensivo perfeito para mim. Consegui a pontuação que precisava em apenas 2 meses de preparação!"
+                    </p>
+                    <div class="flex items-center">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Juliana" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-indigo-800">Juliana</h4>
+                            <p class="text-sm text-gray-500">Estudante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-indigo-800 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Entre em <span class="text-red-400">contato</span></h2>
+                    <p class="mb-8 text-indigo-200">
+                        Estamos prontos para entender suas necessidades e criar um plano de estudos perfeito para você. Preencha o formulário ou entre em contato por um dos canais abaixo.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-indigo-700 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Endereço</h4>
+                                <p class="text-indigo-200">Avenida Rotary - 3735 - PQ Presidente<br>Umuarama/PR</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-indigo-700 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Telefone</h4>
+                                <p class="text-indigo-200">(44) 3624-3545</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-indigo-700 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-indigo-200">contato@enjoylc.com.br</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-indigo-700 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Horário de Atendimento</h4>
+                                <p class="text-indigo-200">Segunda a Sexta: 8h às 19h<br></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex space-x-4">
+                        <a href="#" class="bg-indigo-700 hover:bg-indigo-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-indigo-700 hover:bg-indigo-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-indigo-700 hover:bg-indigo-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="bg-indigo-700 hover:bg-indigo-600 w-10 h-10 rounded-full flex items-center justify-center transition duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="bg-white rounded-xl p-8 text-gray-800 shadow-2xl">
+                        <h3 class="text-2xl font-bold text-indigo-800 mb-6">Entre em contato conosco</h3>
+                        
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Nome completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:border-transparent" placeholder="Seu nome">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:border-transparent" placeholder="seu@email.com">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Telefone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:border-transparent" placeholder="(00) 00000-0000">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="course" class="block text-gray-700 font-medium mb-2">Interesse</label>
+                            <select id="course" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:border-transparent">
+                                <option value="">Selecione um curso</option>
+                                <option value="general">Inglês Geral</option>
+                                <option value="business">Inglês para Negócios</option>
+                                <option value="exams">Preparatório para Exames</option>
+                                <option value="other">Outro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Mensagem</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-800 focus:border-transparent" placeholder="Conte-nos sobre seus objetivos e necessidades..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                            Enviar mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-800 flex items-center justify-center mr-3">
+                            <span class="text-white font-bold text-xl">E</span>
+                        </div>
+                        <a href="#" class="text-2xl font-bold text-white">ENJOY <span class="text-red-400">L.C.</span></a>
+                    </div>
+                    <p class="text-gray-400 max-w-xs">
+                        Inglês personalizado para quem busca resultados reais e um aprendizado significativo.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-white">Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-400 hover:text-white transition">Início</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-white transition">Sobre</a></li>
+                            <li><a href="#method" class="text-gray-400 hover:text-white transition">Método</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contato</a></li>
+                        </ul>
+                    </div>
+                    
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-white">Legal</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Termos de Uso</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Política de Privacidade</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">FAQ</a></li>
+                            <li><a href="#" class="text-gray-400 hover:text-white transition">Trabalhe Conosco</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">
+                    &copy; 2023 ENJOY L.C. Todos os direitos reservados.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-indigo-800 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-indigo-900 transition duration-300 hidden">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=gfsperandio/enjoy-l-c" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
 </html>
